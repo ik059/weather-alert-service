@@ -17,5 +17,8 @@
   "bugs": {
     "url": "https://github.com/ik059/weather-alert-service/issues"
   },
-  "homepage": "https://github.com/ik059/weather-alert-service#readme"
+  "homepage": "https://github.com/ik059/weather-alert-service#readme",
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
 }
