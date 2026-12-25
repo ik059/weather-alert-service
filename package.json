@@ -1,0 +1,21 @@
+{
+  "name": "weather-alert-service",
+  "version": "1.0.0",
+  "description": "weather webhook project",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ik059/weather-alert-service.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ik059/weather-alert-service/issues"
+  },
+  "homepage": "https://github.com/ik059/weather-alert-service#readme"
+}
