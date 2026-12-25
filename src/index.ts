@@ -1,10 +1,3 @@
-import express from 'express';
-
-const app = express()
-
-
-app.get("/health", (req, res)=>{
-    res.json({status:"ok"})
-})
+import  app  from './app'
 
 app.listen(3000,()=>{console.log("server is running on PORT:3000")})
