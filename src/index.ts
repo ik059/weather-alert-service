@@ -1,3 +1,10 @@
-let city: string = "Paderborn";
+import express from 'express';
 
-console.log(city)
+const app = express()
+
+
+app.get("/health", (req, res)=>{
+    res.json({status:"ok"})
+})
+
+app.listen(3000,()=>{console.log("server is running on PORT:3000")})
