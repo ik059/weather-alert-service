@@ -3,6 +3,7 @@
         "strict": true,
         "rootDir":"./src",
         "outDir":"./dist",
-        "module":"nodenext"
+        "module":"nodenext",
+        "types": ["node"]
     }
 }
