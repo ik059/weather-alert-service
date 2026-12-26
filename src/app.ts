@@ -1,6 +1,6 @@
 import express from 'express';
 import { pool } from './db/pool'
-import { bookRouter } from './subscriptions/subscription.route';
+import { subbsriptionRouter } from './subscriptions/subscription.route';
 
 const app = express()
 
@@ -17,7 +17,7 @@ app.get("/health", async (req, res)=>{
     }
 })
 
-app.use('/subscriptions', bookRouter)
+app.use('/subscriptions', subbsriptionRouter)
 
 
 export default app;

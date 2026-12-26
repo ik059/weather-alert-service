@@ -20,3 +20,12 @@ export async function saveSubscription(subscription: NewSubscription): Promise<S
     return result.rows[0]
 
 }
+
+export async function getSubscriptions(): Promise<Subscription[]>{
+    const subscriptions = await pool.query (
+        `SELECT id, user_id AS "userId", city, metric,direction, threshold, webhook_url as "webhookUrl", created_at as "createdAt"
+         FROM subscriptions
+         ORDER BY id
+        ` )
+    return subscriptions.rows
+}

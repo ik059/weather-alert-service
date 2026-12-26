@@ -2,7 +2,7 @@ type Metric = "temperature" | "wind" | "rain"
 type Direction = "above" | "below"
 export type Subscription = {
     id: number,
-    userID: number,
+    userId: number,
     city: string,
     metric: Metric,
     direction: Direction,
