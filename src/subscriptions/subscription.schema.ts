@@ -5,6 +5,8 @@ export const newSubscriptionSchema = z.object({
     city:z.string().trim().min(1),
     metric: z.enum(["temperature","wind","rain"]),
     direction: z.enum(["above","below"]),
-    threshold: z.number().int(),
-    webhookUrl: z.url()
+    threshold: z.number(),
+    webhookUrl: z.url({ protocol: /^https?$/ })
 })
+
+export type NewSubscription = z.infer<typeof newSubscriptionSchema>

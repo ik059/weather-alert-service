@@ -1,6 +1,6 @@
 import { pool } from "../db/pool";
-import { Subscription, NewSubscription} from './subscription.types'
-
+import { Subscription } from './subscription.types'
+import { NewSubscription } from './subscription.schema'
 export async function saveSubscription(subscription: NewSubscription): Promise<Subscription>  {
 
     const result = await pool.query<Subscription>(
