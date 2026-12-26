@@ -1,10 +1,12 @@
 import express from 'express';
 import { pool } from './db/pool'
 import { subsriptionRouter } from './subscriptions/subscription.route';
+import { errorHandler } from './middleware/error-handler'
 
 const app = express()
 
 app.use(express.json())
+
 
 app.get("/health", async (req, res)=>{
     try{
@@ -18,6 +20,6 @@ app.get("/health", async (req, res)=>{
 })
 
 app.use('/subscriptions', subsriptionRouter)
-
+app.use(errorHandler)
 
 export default app;
