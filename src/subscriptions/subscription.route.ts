@@ -1,10 +1,14 @@
 import { Router } from 'express';
 import { saveSubscription, getSubscriptions, deleteSubscription } from './subscription.repository';
-
+import { newSubscriptionSchema } from './subscription.schema'
 export const subsriptionRouter = Router()
 
 subsriptionRouter.post('/', async (req, res) =>{
-    const subscription = await saveSubscription(req.body);
+    const validation = newSubscriptionSchema.safeParse(req.body)
+    if(!validation.success){
+        return res.status(400).json({message: validation.error.issues})
+    }
+    const subscription = await saveSubscription(validation.data);
     return res.status(201).json(subscription)
 })
 
