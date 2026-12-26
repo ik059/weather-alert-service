@@ -29,3 +29,11 @@ export async function getSubscriptions(): Promise<Subscription[]>{
         ` )
     return subscriptions.rows
 }
+
+export async function deleteSubscription(id:number):Promise<boolean>{
+    const deleteSubscription = await pool.query (
+        `DELETE FROM subscriptions WHERE id=$1`,
+        [id]
+    )
+    return deleteSubscription.rowCount === 1;
+}
