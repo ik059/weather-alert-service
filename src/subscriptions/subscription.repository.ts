@@ -1,0 +1,22 @@
+import { pool } from "../db/pool";
+import { Subscription, NewSubscription} from './subscription.types'
+
+export async function saveSubscription(subscription: NewSubscription): Promise<Subscription>  {
+
+    const result = await pool.query<Subscription>(
+        `
+        INSERT INTO subscriptions (user_id, city, metric,direction,threshold,webhook_url)
+        VALUES ($1,$2,$3,$4,$5,$6)
+        RETURNING id, user_id AS "userId", city, metric, direction,threshold, webhook_url as "webhookUrl", created_at as "createdAt"`,
+        [   subscription.userId,
+            subscription.city, 
+            subscription.metric, 
+            subscription.direction, 
+            subscription.threshold, 
+            subscription.webhookUrl
+        ]
+        
+    );
+    return result.rows[0]
+
+}

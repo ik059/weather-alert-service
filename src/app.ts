@@ -1,8 +1,10 @@
 import express from 'express';
 import { pool } from './db/pool'
+import { bookRouter } from './subscriptions/subscription.route';
 
 const app = express()
 
+app.use(express.json())
 
 app.get("/health", async (req, res)=>{
     try{
@@ -14,6 +16,8 @@ app.get("/health", async (req, res)=>{
         res.status(503).json({message:"Internal server error"})
     }
 })
+
+app.use('/subscriptions', bookRouter)
 
 
 export default app;
