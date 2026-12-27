@@ -1,6 +1,8 @@
 import { Router } from 'express';
-import { saveSubscription, getSubscriptions, deleteSubscription } from './subscription.repository';
+import { getSubscriptions, deleteSubscription } from './subscription.repository';
 import { newSubscriptionSchema } from './subscription.schema'
+import { createSubscription } from './subscription.service'
+
 export const subsriptionRouter = Router()
 
 subsriptionRouter.post('/', async (req, res) =>{
@@ -8,7 +10,7 @@ subsriptionRouter.post('/', async (req, res) =>{
     if(!validation.success){
         return res.status(400).json({message: validation.error.issues})
     }
-    const subscription = await saveSubscription(validation.data);
+    const subscription = await createSubscription(validation.data);
     return res.status(201).json(subscription)
 })
 
@@ -18,10 +20,10 @@ subsriptionRouter.get('/', async (req, res) =>{
 })
 
 subsriptionRouter.delete("/:id", async (req, res)=>{
-    if(!Number.isInteger(req.params.id)){
+    const id = Number(req.params.id)
+    if(!Number.isInteger(id)){
         return res.status(400).json({message: "ID must be a Integer number"})
     }
-    const id = Number(req.params.id)
     const result = await deleteSubscription(id)
     if(result){
         return res.status(204).send()
