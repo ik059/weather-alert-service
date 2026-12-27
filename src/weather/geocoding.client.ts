@@ -13,6 +13,5 @@ export async function findCity(city: string): Promise<City | null> {
         return null;
     }
     let cityDetails: City = CityDetailsSchema.parse(data.results[0])
-    console.log(cityDetails)
     return cityDetails;
 }
