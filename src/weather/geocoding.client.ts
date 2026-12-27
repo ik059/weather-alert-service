@@ -9,7 +9,6 @@ export async function findCity(city: string): Promise<City | null> {
     if(!response.ok) throw new Error(`City search failed: ${response.status}`);
     const data = await response.json()
     if(!data.results?.[0]){
-        console.log("City name is not correct")
         return null;
     }
     let cityDetails: City = CityDetailsSchema.parse(data.results[0])

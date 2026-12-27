@@ -3,11 +3,11 @@ import { after, test } from "node:test"
 import request from 'supertest'
 import app from "../app"
 import { pool } from "../db/pool";
-
+import { NewSubscription } from "./subscription.schema";
 after(()=>pool.end());
 
-const validBody = {
-    serId: 1,
+const validBody:NewSubscription = {
+    userId: 1,
     city: "Berlin",
     metric: "wind",
     direction: "above",
@@ -29,12 +29,12 @@ test("Empty city return a 400", async ()=>{
     assert.equal(response.status, 400)
 })
 test("Incomplete URL return 400", async ()=>{
-    const response = await request(app).post('/subscriptions').send({...validBody, url:'google.com'})
+    const response = await request(app).post('/subscriptions').send({...validBody, webhookUrl:'google.com'})
     assert.equal(response.status, 400)
 })
 
 test("Only https:// URL works else return 400", async ()=>{
-    const response = await request(app).post('/subscriptions').send({...validBody, url:'sftp://google.com'})
+    const response = await request(app).post('/subscriptions').send({...validBody, webhookUrl:'sftp://google.com'})
     assert.equal(response.status, 400)
 })
 
@@ -57,4 +57,31 @@ test("Broken JSON return a 400", async ()=>{
 test("GET Subcriptions return the LIST", async ()=>{
     const response = await request(app).get("/subscriptions")
     assert.ok(Array.isArray(response.body))
+})
+
+test("POST with a known city creates an active subscription", async (t) => {
+  t.mock.method(globalThis, "fetch", async () =>
+    Response.json({
+      results: [{ name: "Berlin", latitude: 1.5, longitude: 2.5 }],
+    }),
+  );
+
+  const response = await request(app).post("/subscriptions").send(validBody);
+  assert.equal(response.status, 201);
+  assert.equal(response.body.status,'active')
+  assert.equal(response.body.latitude, 1.5)
+
+  await request(app).delete(`/subscriptions/${response.body.id}`);
+});
+test("Open mateo is down", async (t)=>{
+    t.mock.method(globalThis,'fetch',async ()=>{
+        throw new Error("Network down")
+    })
+    const response = await request(app).post('/subscriptions').send(validBody)
+    assert.equal(response.status,202)
+})
+
+test("Wrong city name return 400", async ()=>{
+    const response = await request(app).post('/subscriptions').send({...validBody, city:'something'})
+    assert.equal(response.status, 400)
 })

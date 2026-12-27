@@ -11,7 +11,11 @@ subsriptionRouter.post('/', async (req, res) =>{
         return res.status(400).json({message: validation.error.issues})
     }
     const subscription = await createSubscription(validation.data);
-    return res.status(201).json(subscription)
+    if(!subscription){
+        return res.status(400).json({message:"City Not Found"})
+    }
+    const code = subscription.status === "active" ? 201 : 202;
+    return res.status(code).json(subscription);
 })
 
 subsriptionRouter.get('/', async (req, res) =>{
