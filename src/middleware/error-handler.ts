@@ -1,7 +1,10 @@
 import type { ErrorRequestHandler } from "express";
 
 export const errorHandler: ErrorRequestHandler = (err, req, res, next) =>{
-    console.log(err)
+    if(err.type === 'entity.parse.failed'){
+        res.status(400).json({message: "Invalid JSON"})
+        return;
+    }
     if(err.code == 23505){
         res.status(409).json({message: "Email already exist"})
         return;
