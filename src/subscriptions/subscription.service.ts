@@ -10,7 +10,6 @@ export async function createSubscription(subscription: NewSubscription) {
     try{
         data = await findCity(subscription.city)
     } catch(error) {
-        console.error("lookup failed: ", error)
         return saveSubscription({ ...subscription, latitude:null,longitude: null, status:"pending"})
     }
     if(!data) {
